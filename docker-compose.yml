@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: andres12345
+      POSTGRES_DB: prueba_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: "postgresql://prisma:prisma@db:5432/prueba_db"
+      PORT: 4000
+    ports:
+      - "4000:4000"
+
+volumes:
+  db_data:
